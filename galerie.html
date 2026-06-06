@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie — ALYSSA Photography MANAR 1 | Photographe de Mariage à Tunis</title>
+  <meta name="description" content="Découvrez le portfolio d'ALYSSA Photography MANAR 1 — reportages de mariage, séances couple, portraits et célébrations en Tunisie." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      #090907;
+      --bg-alt:  #111110;
+      --bg-card: #181816;
+      --gold:    #C4936A;
+      --gold-l:  #DBA97A;
+      --gold-p:  #F0E4CC;
+      --ivory:   #EDE7DC;
+      --muted:   #7A7468;
+      --border:  rgba(196,147,106,.18);
+      --white:   #F8F6F2;
+      --nav-h:   72px;
+      --ease-out: cubic-bezier(0,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Raleway', sans-serif; background: var(--bg); color: var(--ivory); overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+    ul { list-style: none; }
+    h1, h2, h3 { font-family: 'Cinzel', serif; font-weight: 400; letter-spacing: .02em; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem,5vw,4rem);
+      background: rgba(9,9,7,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo { font-family: 'Cinzel',serif; font-size: clamp(.9rem,1.8vw,1.1rem); font-weight: 600; letter-spacing: .14em; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+    .nav-links a { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); opacity: .78; transition: opacity .2s, color .2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold-p); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { opacity: 1; color: var(--gold); }
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta { padding: .55rem 1.3rem !important; border: 1px solid var(--gold) !important; color: var(--gold) !important; opacity: 1 !important; font-size: .68rem !important; letter-spacing: .16em; transition: background .3s, color .3s !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 1001; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform .3s, opacity .3s; transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .nav-mobile.open { opacity: 1; pointer-events: all; }
+    .nav-mobile a { font-family: 'Cinzel',serif; font-size: clamp(1.4rem,5vw,2rem); letter-spacing: .1em; color: var(--ivory); transition: color .2s; }
+    .nav-mobile a:hover { color: var(--gold); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 4rem);
+      padding-bottom: 3.5rem;
+      padding-left: clamp(1.5rem,5vw,4rem);
+      padding-right: clamp(1.5rem,5vw,4rem);
+      background: var(--bg-alt);
+      text-align: center;
+    }
+    .page-hero .label { font-size: .63rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; display: block; }
+    .page-hero h1 { font-size: clamp(2rem,4vw,3.4rem); color: var(--white); margin-bottom: 1rem; }
+    .page-hero p { font-size: clamp(.88rem,1.4vw,1rem); color: var(--ivory); opacity: .72; max-width: 520px; margin: 0 auto; font-weight: 300; line-height: 1.8; }
+    .page-rule { width: 46px; height: 1px; background: var(--gold); margin: 1.2rem auto 1.4rem; }
+
+    /* FILTER BAR */
+    .filter-bar {
+      padding: 2rem clamp(1.5rem,5vw,4rem);
+      background: var(--bg-alt);
+      display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-family: 'Raleway', sans-serif;
+      font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      padding: .55rem 1.4rem;
+      border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: border-color .25s, color .25s, background .25s;
+      background: transparent;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold); color: var(--gold-p);
+    }
+    .filter-btn.active { background: rgba(196,147,106,.1); }
+
+    /* MASONRY GALLERY */
+    .gallery-section { padding: 3rem clamp(1rem,3vw,2rem); }
+    .masonry {
+      columns: 3;
+      column-gap: 8px;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .masonry-item img {
+      width: 100%; display: block;
+      filter: grayscale(12%) contrast(1.05);
+      transition: transform .8s cubic-bezier(.25,.1,.25,1), filter .5s;
+    }
+    .masonry-item:hover img { transform: scale(1.04); filter: grayscale(0%) contrast(1.1); }
+    .masonry-item-ov {
+      position: absolute; inset: 0;
+      background: rgba(9,9,7,.3);
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 1.2rem;
+      opacity: 0; transition: opacity .35s;
+    }
+    .masonry-item:hover .masonry-item-ov { opacity: 1; }
+    .masonry-item-tag {
+      font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold-p); font-weight: 500;
+      padding: .3rem .7rem; border: 1px solid rgba(240,228,204,.4);
+    }
+    /* Hidden initially for filter */
+    .masonry-item[data-hidden="true"] { display: none; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(5,5,4,.96);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: min(92vw, 1100px); max-height: 90svh;
+      object-fit: contain; filter: none;
+    }
+    .lb-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px;
+      border: 1px solid var(--border); color: var(--ivory);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.4rem; line-height: 1;
+      transition: border-color .2s, color .2s;
+    }
+    .lb-close:hover { border-color: var(--gold); color: var(--gold); }
+    .lb-prev, .lb-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border: 1px solid var(--border); color: var(--ivory);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem; transition: border-color .2s, color .2s;
+    }
+    .lb-prev { left: 1.5rem; }
+    .lb-next { right: 1.5rem; }
+    .lb-prev:hover, .lb-next:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: var(--bg-alt);
+      padding: 5rem clamp(1.5rem,5vw,4rem);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: clamp(1.5rem,3vw,2.4rem); color: var(--white); margin-bottom: 1rem; }
+    .cta-section p { font-size: .96rem; color: var(--ivory); opacity: .72; margin-bottom: 2rem; font-weight: 300; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: .5rem; padding: .88rem 2.1rem; background: var(--gold); color: var(--bg); font-family: 'Raleway',sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; transition: background .3s, transform .2s; }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); }
+    .btn-outline { display: inline-flex; align-items: center; gap: .5rem; padding: .88rem 2.1rem; border: 1px solid rgba(240,228,204,.38); color: var(--white); font-family: 'Raleway',sans-serif; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; transition: border-color .3s, background .3s, transform .2s; }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(196,147,106,.1); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: #050503; padding: 2.8rem clamp(1.5rem,5vw,4rem); border-top: 1px solid var(--border); }
+    .footer-in { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .f-logo { font-family: 'Cinzel',serif; font-size: 1.05rem; letter-spacing: .14em; color: var(--white); line-height: 1.4; }
+    .f-logo span { color: var(--gold); }
+    .f-sub { font-size: .6rem; letter-spacing: .2em; color: var(--muted); font-family: 'Raleway',sans-serif; display: block; }
+    .f-copy { font-size: .72rem; color: var(--muted); letter-spacing: .04em; text-align: right; }
+
+    /* FLOATING CTA */
+    .float-cta { position: fixed; bottom: 2rem; right: 1.5rem; z-index: 900; display: flex; flex-direction: column; gap: .75rem; }
+    .fb { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,.42); transition: transform .2s, box-shadow .2s; }
+    .fb:hover { transform: scale(1.09); box-shadow: 0 6px 28px rgba(0,0,0,.5); }
+    .fb svg { width: 22px; height: 22px; }
+    .fb-call { background: var(--gold); color: var(--bg); }
+    .fb-wa { background: #25D366; color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) { .masonry { columns: 2; } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .f-copy { text-align: left; }
+      .lb-prev { left: .5rem; }
+      .lb-next { right: .5rem; }
+    }
+    @media (max-width: 520px) {
+      .masonry { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Navigation principale">
+  <a href="./index.html" class="nav-logo">ALYSSA<span> · </span>Photography</a>
+  <ul class="nav-links">
+    <li><a href="./index.html">Accueil</a></li>
+    <li><a href="./galerie.html" class="active">Galerie</a></li>
+    <li><a href="./index.html#services">Prestations</a></li>
+    <li><a href="./index.html#contact">Contact</a></li>
+    <li><a href="./reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger" id="hamBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="mobileNav" role="dialog" aria-label="Menu de navigation">
+  <a href="./index.html" onclick="closeMobile()">Accueil</a>
+  <a href="./galerie.html" onclick="closeMobile()">Galerie</a>
+  <a href="./index.html#services" onclick="closeMobile()">Prestations</a>
+  <a href="./index.html#contact" onclick="closeMobile()">Contact</a>
+  <a href="./reservation.html" onclick="closeMobile()">Réserver</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label reveal">Notre portfolio</span>
+  <h1 class="reveal d1">La Galerie</h1>
+  <div class="page-rule reveal d2" aria-hidden="true"></div>
+  <p class="reveal d3">Chaque image raconte une histoire. Parcourez notre collection de reportages de mariage, séances couple et portraits réalisés avec passion à Tunis et en Tunisie.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" role="toolbar" aria-label="Filtrer par catégorie">
+  <button class="filter-btn active" data-filter="all">Tout voir</button>
+  <button class="filter-btn" data-filter="mariage">Mariages</button>
+  <button class="filter-btn" data-filter="couple">Couples</button>
+  <button class="filter-btn" data-filter="portrait">Portraits</button>
+  <button class="filter-btn" data-filter="evenement">Événements</button>
+</div>
+
+<!-- MASONRY GALLERY -->
+<section class="gallery-section" aria-label="Galerie photos">
+  <div class="masonry" id="masonry">
+
+    <div class="masonry-item reveal" data-cat="mariage" data-src="https://images.unsplash.com/photo-1519741347686-c1e331fcb7f4?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1519741347686-c1e331fcb7f4?w=800&q=80" alt="Portrait de couple de mariés" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Mariage</span></div>
+    </div>
+
+    <div class="masonry-item reveal d1" data-cat="couple" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80" alt="Cérémonie de mariage romantique" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Couple</span></div>
+    </div>
+
+    <div class="masonry-item reveal d2" data-cat="mariage" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80" alt="Mariage en extérieur" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Mariage</span></div>
+    </div>
+
+    <div class="masonry-item reveal" data-cat="couple" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" alt="Séance couple en nature" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Couple</span></div>
+    </div>
+
+    <div class="masonry-item reveal d1" data-cat="mariage" data-src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80" alt="Détails de cérémonie de mariage" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Mariage</span></div>
+    </div>
+
+    <div class="masonry-item reveal d2" data-cat="portrait" data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80" alt="Portrait artistique" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Portrait</span></div>
+    </div>
+
+    <div class="masonry-item reveal" data-cat="mariage" data-src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFhzguA_A5Sa0wlWcsAj4SdHTazygZVDvBhe8oK41h1wv3AuNClpqPEmIxdYnv-1DVM9CGgHwTlwXNT19EsTGwsS_-MkF6yKxbjHmoLzsoAxLduTBMbIOG4BsxJL_bUudkPvLPu=w1000-h1000-c-n">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFhzguA_A5Sa0wlWcsAj4SdHTazygZVDvBhe8oK41h1wv3AuNClpqPEmIxdYnv-1DVM9CGgHwTlwXNT19EsTGwsS_-MkF6yKxbjHmoLzsoAxLduTBMbIOG4BsxJL_bUudkPvLPu=w1000-h1000-c-n" alt="ALYSSA Photography — Studio de photographie" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Studio</span></div>
+    </div>
+
+    <div class="masonry-item reveal d1" data-cat="evenement" data-src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80" alt="Célébration de mariage" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Événement</span></div>
+    </div>
+
+    <div class="masonry-item reveal d2" data-cat="couple" data-src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?w=800&q=80" alt="Séance photo couple extérieur" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Couple</span></div>
+    </div>
+
+    <div class="masonry-item reveal" data-cat="portrait" data-src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=800&q=80" alt="Portrait de couple" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Portrait</span></div>
+    </div>
+
+    <div class="masonry-item reveal d1" data-cat="mariage" data-src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=800&q=80" alt="Robe de mariée" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Mariage</span></div>
+    </div>
+
+    <div class="masonry-item reveal d2" data-cat="evenement" data-src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&q=80" alt="Célébration et festivités" loading="lazy" />
+      <div class="masonry-item-ov"><span class="masonry-item-tag">Événement</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<div class="cta-section">
+  <h2 class="reveal">Votre histoire mérite d'être racontée</h2>
+  <p class="reveal d1">Contactez-nous pour discuter de votre projet et réserver votre séance photographique.</p>
+  <div class="cta-btns reveal d2">
+    <a href="./reservation.html" class="btn-primary">Réserver ma séance</a>
+    <a href="tel:+21698543663" class="btn-outline">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Appeler
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="f-logo">ALYSSA <span>Photography</span><span class="f-sub">MANAR 1 — TUNIS</span></div>
+    <p class="f-copy">© 2024 ALYSSA Photography MANAR 1<br>Tunis, Tunisie — Tous droits réservés</p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="float-cta" aria-label="Contact rapide">
+  <a href="tel:+21698543663" class="fb fb-call" aria-label="Appeler ALYSSA Photography">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+  <a href="https://wa.me/21698543663" class="fb fb-wa" aria-label="WhatsApp ALYSSA Photography" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Visionneuse photo" aria-modal="true">
+  <img id="lbImg" src="" alt="" />
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Photo précédente">&#8592;</button>
+  <button class="lb-next" id="lbNext" aria-label="Photo suivante">&#8594;</button>
+</div>
+
+<script>
+  // HAMBURGER
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  function closeMobile() { hamBtn.classList.remove('open'); mobileNav.classList.remove('open'); hamBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  hamBtn.addEventListener('click', () => { const open = hamBtn.classList.toggle('open'); mobileNav.classList.toggle('open',open); hamBtn.setAttribute('aria-expanded',String(open)); document.body.style.overflow = open ? 'hidden' : ''; });
+
+  // SCROLL REVEAL
+  const ro = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // FILTER
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.masonry-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(item => {
+        const match = f === 'all' || item.dataset.cat === f;
+        item.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  // LIGHTBOX
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let lbItems = [], lbIdx = 0;
+
+  function openLb(idx) {
+    lbIdx = idx;
+    lbImg.src = lbItems[idx].dataset.src;
+    lbImg.alt = lbItems[idx].querySelector('img').alt;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+  function prevLb() { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; openLb(lbIdx); }
+  function nextLb() { lbIdx = (lbIdx + 1) % lbItems.length; openLb(lbIdx); }
+
+  function rebuildItems() { lbItems = Array.from(document.querySelectorAll('.masonry-item:not([style*="none"])')); }
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => { rebuildItems(); openLb(lbItems.indexOf(item)); });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', prevLb);
+  document.getElementById('lbNext').addEventListener('click', nextLb);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') prevLb();
+    if (e.key === 'ArrowRight') nextLb();
+  });
+</script>
+</body>
+</html>

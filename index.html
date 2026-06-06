@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALYSSA Photography MANAR 1 — Photographe de Mariage à Tunis</title>
+  <meta name="description" content="ALYSSA Photography MANAR 1, photographe de mariage professionnel à Tunis. Reportages artistiques, séances couple, portraits et événements. Capturez chaque émotion pour l'éternité." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #090907;
+      --bg-alt:   #111110;
+      --bg-card:  #181816;
+      --gold:     #C4936A;
+      --gold-l:   #DBA97A;
+      --gold-p:   #F0E4CC;
+      --ivory:    #EDE7DC;
+      --muted:    #7A7468;
+      --border:   rgba(196,147,106,0.18);
+      --white:    #F8F6F2;
+      --nav-h:    72px;
+      --ease:     cubic-bezier(.25,.1,.25,1);
+      --ease-out: cubic-bezier(0,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Raleway', sans-serif; background: var(--bg); color: var(--ivory); line-height: 1.7; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4 { font-family: 'Cinzel', serif; font-weight: 400; line-height: 1.2; letter-spacing: .02em; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem,5vw,4rem);
+      transition: background .4s, box-shadow .4s;
+    }
+    .nav.scrolled {
+      background: rgba(9,9,7,.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-size: clamp(.9rem,1.8vw,1.1rem);
+      font-weight: 600; letter-spacing: .14em; color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+    .nav-links a {
+      font-size: .72rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ivory); opacity: .78;
+      transition: opacity .2s, color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold-p); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: .55rem 1.3rem !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important; opacity: 1 !important;
+      font-size: .68rem !important; letter-spacing: .16em;
+      transition: background .3s, color .3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 1001; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform .3s, opacity .3s; transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* MOBILE NAV */
+    .nav-mobile {
+      position: fixed; inset: 0; background: var(--bg); z-index: 999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .nav-mobile.open { opacity: 1; pointer-events: all; }
+    .nav-mobile a { font-family: 'Cinzel', serif; font-size: clamp(1.4rem,5vw,2rem); letter-spacing: .1em; color: var(--ivory); transition: color .2s; }
+    .nav-mobile a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      position: relative; height: 100svh; min-height: 600px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.6s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(9,9,7,.28) 0%, rgba(9,9,7,.55) 50%, rgba(9,9,7,.82) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      padding: 0 clamp(1.5rem,5vw,4rem); max-width: 920px;
+      opacity: 0; animation: hFade 1.2s .6s var(--ease-out) forwards;
+    }
+    @keyframes hFade { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+    .hero-eyebrow {
+      font-size: clamp(.58rem,1.1vw,.72rem); letter-spacing: .32em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem,6.5vw,5.8rem); color: var(--white);
+      margin-bottom: .8rem; text-shadow: 0 2px 48px rgba(0,0,0,.45);
+    }
+    .hero-title em { font-style: italic; color: var(--gold-p); }
+    .hero-rule { width: 54px; height: 1px; background: var(--gold); margin: 1.4rem auto; }
+    .hero-sub { font-size: clamp(.82rem,1.4vw,.96rem); color: var(--ivory); opacity: .78; letter-spacing: .06em; margin-bottom: 1.4rem; }
+    .hero-rating {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; color: var(--gold-l); letter-spacing: .08em; margin-bottom: 2.4rem;
+    }
+    .hero-rating svg { width: 13px; height: 13px; fill: var(--gold); }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .88rem 2.1rem;
+      background: var(--gold); color: var(--bg);
+      font-family: 'Raleway', sans-serif; font-size: .72rem; font-weight: 600;
+      letter-spacing: .16em; text-transform: uppercase;
+      transition: background .3s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .88rem 2.1rem;
+      border: 1px solid rgba(240,228,204,.38); color: var(--white);
+      font-family: 'Raleway', sans-serif; font-size: .72rem; font-weight: 500;
+      letter-spacing: .16em; text-transform: uppercase;
+      transition: border-color .3s, background .3s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(196,147,106,.1); transform: translateY(-2px); }
+
+    /* HERO SCROLL */
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .45rem;
+      color: var(--muted); font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 38px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: sLine 1.6s ease-in-out infinite;
+    }
+    @keyframes sLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      49%  { transform: scaleY(1); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* HERO COUNTER */
+    .hero-counter { position: absolute; bottom: 2rem; right: clamp(1.5rem,5vw,4rem); z-index: 2; display: flex; gap: 7px; align-items: center; }
+    .h-dot { height: 1px; background: rgba(255,255,255,.28); width: 22px; transition: background .4s, width .4s; }
+    .h-dot.active { background: var(--gold); width: 38px; }
+
+    /* SECTION SHARED */
+    section { padding: clamp(4rem,8vw,8rem) clamp(1.5rem,5vw,4rem); }
+    .label { font-size: .63rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; display: block; }
+    .s-title { font-size: clamp(1.7rem,3.5vw,2.9rem); color: var(--white); margin-bottom: 1.4rem; }
+    .s-rule { width: 46px; height: 1px; background: var(--gold); margin-bottom: 1.4rem; }
+    .s-text { font-size: clamp(.88rem,1.4vw,1.02rem); color: var(--ivory); opacity: .82; max-width: 580px; font-weight: 300; line-height: 1.85; }
+
+    /* WAVE */
+    .wave { width: 100%; overflow: hidden; line-height: 0; display: block; }
+    .wave svg { display: block; width: 100%; }
+
+    /* ABOUT */
+    .about { background: var(--bg-alt); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(15%) contrast(1.06); }
+    .about-frame {
+      position: absolute; top: -18px; left: -18px; right: 18px; bottom: 18px;
+      border: 1px solid var(--border); pointer-events: none;
+    }
+    .about-badge {
+      position: absolute; bottom: 2.2rem; right: -1.2rem; z-index: 2;
+      background: var(--gold); color: var(--bg); padding: 1rem 1.4rem; text-align: center;
+    }
+    .about-badge strong { display: block; font-family: 'Cinzel',serif; font-size: 2rem; font-weight: 600; line-height: 1; }
+    .about-badge span { font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; }
+    .about-quote {
+      font-family: 'Cinzel', serif; font-size: clamp(.95rem,1.6vw,1.2rem);
+      font-style: italic; color: var(--gold-p); line-height: 1.65;
+      margin-bottom: 1.8rem; padding-left: 1.4rem; border-left: 2px solid var(--gold);
+    }
+
+    /* SERVICES */
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5px; background: var(--border);
+    }
+    .svc {
+      background: var(--bg-card); padding: 2.5rem 2rem;
+      transition: background .3s; position: relative; overflow: hidden;
+    }
+    .svc::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+    }
+    .svc:hover::before { transform: scaleX(1); }
+    .svc:hover { background: #1E1C1A; }
+    .svc-num {
+      font-family: 'Cinzel', serif; font-size: 2.4rem;
+      color: rgba(196,147,106,.14); position: absolute; top: 1.4rem; right: 1.4rem; line-height: 1;
+    }
+    .svc-icon { width: 38px; height: 38px; margin-bottom: 1.4rem; color: var(--gold); }
+    .svc-name { font-family: 'Cinzel',serif; font-size: clamp(.88rem,1.4vw,1.05rem); color: var(--white); margin-bottom: .65rem; letter-spacing: .02em; }
+    .svc-desc { font-size: .84rem; color: var(--muted); line-height: 1.72; font-weight: 300; }
+
+    /* GALLERY */
+    .gallery-section { background: var(--bg-alt); }
+    .gallery-head { max-width: 1200px; margin: 0 auto 2.5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+    .gallery-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px; gap: 3px; max-width: 100%;
+    }
+    .g-item { overflow: hidden; position: relative; }
+    .g-item:first-child { grid-row: span 2; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(18%) contrast(1.06); transition: transform .8s var(--ease), filter .5s; }
+    .g-item:hover img { transform: scale(1.05); filter: grayscale(0%) contrast(1.1); }
+    .g-item-ov { position: absolute; inset: 0; background: rgba(9,9,7,.28); transition: background .35s; }
+    .g-item:hover .g-item-ov { background: rgba(9,9,7,.06); }
+    .gallery-cta { text-align: center; padding: 3rem clamp(1.5rem,5vw,4rem); }
+
+    /* FAQ */
+    .faq-inner { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 0; cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: clamp(.82rem,1.4vw,.98rem);
+      color: var(--white); letter-spacing: .02em; gap: 1rem;
+    }
+    .faq-q:hover { color: var(--gold-p); }
+    .faq-ico {
+      flex-shrink: 0; width: 22px; height: 22px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem; line-height: 1;
+      transition: transform .3s, background .3s;
+    }
+    .faq-item.open .faq-ico { transform: rotate(45deg); background: var(--gold); color: var(--bg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .42s var(--ease-out); }
+    .faq-a p { padding: 0 0 1.5rem; font-size: .88rem; color: var(--muted); line-height: 1.82; font-weight: 300; }
+    .faq-item.open .faq-a { max-height: 320px; }
+
+    /* CONTACT */
+    .contact { background: var(--bg-alt); }
+    .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .c-item { display: flex; gap: 1rem; margin-bottom: 2rem; align-items: flex-start; }
+    .c-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; color: var(--gold);
+    }
+    .c-icon svg { width: 18px; height: 18px; }
+    .c-lbl { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+    .c-val { font-size: .94rem; color: var(--ivory); }
+    .c-val a { transition: color .2s; }
+    .c-val a:hover { color: var(--gold); }
+    .hours { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.4rem; font-size: .8rem; }
+    .hday { color: var(--muted); font-weight: 500; }
+    .htime { color: var(--ivory); }
+
+    /* MAP */
+    .map-wrap { position: relative; height: 360px; overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(1) contrast(1.1) brightness(.58); }
+    .map-ov { position: absolute; inset: 0; background: rgba(196,147,106,.07); pointer-events: none; }
+
+    /* FOOTER */
+    footer { background: #050503; padding: 2.8rem clamp(1.5rem,5vw,4rem); border-top: 1px solid var(--border); }
+    .footer-in { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .f-logo { font-family: 'Cinzel',serif; font-size: 1.05rem; letter-spacing: .14em; color: var(--white); line-height: 1.4; }
+    .f-logo span { color: var(--gold); }
+    .f-sub { font-size: .6rem; letter-spacing: .2em; color: var(--muted); font-family: 'Raleway',sans-serif; display: block; }
+    .f-copy { font-size: .72rem; color: var(--muted); letter-spacing: .04em; text-align: right; }
+
+    /* FLOATING CTA */
+    .float-cta {
+      position: fixed; bottom: 2rem; right: 1.5rem; z-index: 900;
+      display: flex; flex-direction: column; gap: .75rem;
+      opacity: 0; transform: translateY(18px); pointer-events: none;
+      transition: opacity .4s, transform .4s;
+    }
+    .float-cta.on { opacity: 1; transform: none; pointer-events: all; }
+    .fb {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.42); transition: transform .2s, box-shadow .2s;
+    }
+    .fb:hover { transform: scale(1.09); box-shadow: 0 6px 28px rgba(0,0,0,.5); }
+    .fb svg { width: 22px; height: 22px; }
+    .fb-call { background: var(--gold); color: var(--bg); }
+    .fb-wa { background: #25D366; color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img-wrap { order: -1; }
+      .about-frame { display: none; }
+      .about-badge { right: 0; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,220px); }
+      .g-item:first-child { grid-row: span 1; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .f-copy { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5,240px); }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav" aria-label="Navigation principale">
+  <a href="./index.html" class="nav-logo">ALYSSA<span> · </span>Photography</a>
+  <ul class="nav-links">
+    <li><a href="./index.html">Accueil</a></li>
+    <li><a href="./galerie.html">Galerie</a></li>
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="./reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger" id="hamBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="mobileNav" role="dialog" aria-label="Menu de navigation">
+  <a href="./index.html" onclick="closeMobile()">Accueil</a>
+  <a href="./galerie.html" onclick="closeMobile()">Galerie</a>
+  <a href="#services" onclick="closeMobile()">Prestations</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="./reservation.html" onclick="closeMobile()">Réserver</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Accueil ALYSSA Photography">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1519741347686-c1e331fcb7f4?w=1920&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1920&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1920&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1920&q=80')"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Studio de Photographie · Tunis, Manar 1</p>
+    <h1 class="hero-title">L'Art de Capturer<br><em>l'Éternité</em></h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="hero-sub">ALYSSA Photography MANAR 1 — Photographe de mariage à Tunis</p>
+    <p class="hero-rating" aria-label="Note 4,7 sur 5 basée sur 6 avis">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      4,7 &nbsp;·&nbsp; 6 avis clients
+    </p>
+    <div class="hero-actions">
+      <a href="./reservation.html" class="btn-primary">Réserver une séance</a>
+      <a href="./galerie.html" class="btn-outline">Découvrir la galerie</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+  <div class="hero-counter" aria-hidden="true">
+    <div class="h-dot active"></div>
+    <div class="h-dot"></div>
+    <div class="h-dot"></div>
+    <div class="h-dot"></div>
+  </div>
+</section>
+
+<!-- WAVE hero→about -->
+<div class="wave" aria-hidden="true" style="background:var(--bg);">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56"><path d="M0 28C360 56 1080 0 1440 28V56H0Z" fill="#111110"/></svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="about-frame" aria-hidden="true"></div>
+      <img
+        src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFhzguA_A5Sa0wlWcsAj4SdHTazygZVDvBhe8oK41h1wv3AuNClpqPEmIxdYnv-1DVM9CGgHwTlwXNT19EsTGwsS_-MkF6yKxbjHmoLzsoAxLduTBMbIOG4BsxJL_bUudkPvLPu=w1000-h1000-c-n"
+        alt="ALYSSA Photography — Studio professionnel à Tunis"
+        loading="lazy"
+      />
+      <div class="about-badge">
+        <strong>4,7</strong>
+        <span>★ Avis Google</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="label reveal">Notre histoire</span>
+      <h2 class="s-title reveal d1">Votre histoire, racontée en images</h2>
+      <div class="s-rule reveal d2" aria-hidden="true"></div>
+      <blockquote class="about-quote reveal d2">
+        « Chaque mariage est unique. Chaque regard, chaque sourire, chaque larme de joie mérite d'être préservé pour l'éternité. »
+      </blockquote>
+      <p class="s-text reveal d3">
+        Au cœur de Manar 1, Tunis, ALYSSA Photography est née d'une passion profonde : capturer l'émotion brute des plus beaux instants de vie. Spécialisé dans la photographie de mariage et les portraits artistiques, notre studio allie approche documentaire et vision esthétique pour livrer des images qui traversent le temps.
+      </p>
+      <p class="s-text reveal d4" style="margin-top:1rem;">
+        De la préparation à la célébration, chaque instant de votre journée est immortalisé avec discrétion, sensibilité et un œil profondément artistique.
+      </p>
+      <div style="margin-top:2rem;" class="reveal d4">
+        <a href="./reservation.html" class="btn-primary">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE about→services -->
+<div class="wave" aria-hidden="true" style="background:var(--bg-alt);">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56" style="transform:scaleX(-1)"><path d="M0 28C360 56 1080 0 1440 28V56H0Z" fill="#090907"/></svg>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-head">
+      <div>
+        <span class="label reveal">Nos prestations</span>
+        <h2 class="s-title reveal d1">Ce que nous créons pour vous</h2>
+      </div>
+      <a href="./reservation.html" class="btn-outline reveal">Nous contacter</a>
+    </div>
+    <div class="services-grid">
+
+      <article class="svc reveal">
+        <div class="svc-num" aria-hidden="true">01</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <rect x="4" y="12" width="32" height="22" rx="2"/>
+          <circle cx="20" cy="23" r="6"/>
+          <circle cx="20" cy="23" r="2.5"/>
+          <path d="M14 12l2-4h8l2 4"/>
+          <circle cx="30" cy="17" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3 class="svc-name">Reportage de Mariage Complet</h3>
+        <p class="svc-desc">Couverture intégrale de votre journée, de la préparation à la soirée. Un reportage documentaire et artistique qui raconte votre histoire dans ses moindres détails.</p>
+      </article>
+
+      <article class="svc reveal d1">
+        <div class="svc-num" aria-hidden="true">02</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="14" cy="15" r="5"/>
+          <circle cx="26" cy="15" r="5"/>
+          <path d="M4 35C4 27 8 23 14 23"/>
+          <path d="M36 35C36 27 32 23 26 23"/>
+          <path d="M14 23C14 23 17 27 20 27C23 27 26 23 26 23"/>
+        </svg>
+        <h3 class="svc-name">Séance Couple & Fiançailles</h3>
+        <p class="svc-desc">Une session photo intimiste avant votre grand jour. Explorez des décors naturels ou urbains pour des portraits qui célèbrent votre complicité.</p>
+      </article>
+
+      <article class="svc reveal d2">
+        <div class="svc-num" aria-hidden="true">03</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="20" cy="13" r="6"/>
+          <path d="M7 36C7 28 12 23 20 23C28 23 33 28 33 36"/>
+        </svg>
+        <h3 class="svc-name">Portraits & Famille</h3>
+        <p class="svc-desc">Des portraits authentiques qui capturent la personnalité de chaque membre. Sessions en studio ou en extérieur, pour des souvenirs de famille intemporels.</p>
+      </article>
+
+      <article class="svc reveal">
+        <div class="svc-num" aria-hidden="true">04</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M20 4C20 4 8 14 8 22a12 12 0 0024 0C32 14 20 4 20 4z"/>
+          <path d="M20 16v8M16 20h8"/>
+        </svg>
+        <h3 class="svc-name">Henna & Lila</h3>
+        <p class="svc-desc">Couverture des célébrations traditionnelles tunisiennes. Chaque détail — la décoration, les tenues, les gestes rituels — immortalisé avec respect et beauté.</p>
+      </article>
+
+      <article class="svc reveal d1">
+        <div class="svc-num" aria-hidden="true">05</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M6 30L14 18L20 24L26 14L34 30Z"/>
+          <circle cx="12" cy="12" r="3"/>
+          <line x1="8" y1="30" x2="32" y2="30"/>
+        </svg>
+        <h3 class="svc-name">Photographie d'Événements</h3>
+        <p class="svc-desc">Anniversaires, baptêmes et soirées privées. Un regard professionnel sur tous vos moments de célébration collective, avec la même exigence artistique.</p>
+      </article>
+
+      <article class="svc reveal d2">
+        <div class="svc-num" aria-hidden="true">06</div>
+        <svg class="svc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <rect x="6" y="6" width="11" height="11"/>
+          <rect x="23" y="6" width="11" height="11"/>
+          <rect x="6" y="23" width="11" height="11"/>
+          <rect x="23" y="23" width="11" height="11"/>
+        </svg>
+        <h3 class="svc-name">Albums & Tirages Fine Art</h3>
+        <p class="svc-desc">Des albums artisanaux et des tirages de qualité pour transformer vos photos en œuvres durables. Un souvenir physique et précieux à transmettre aux générations futures.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- WAVE services→gallery -->
+<div class="wave" aria-hidden="true" style="background:var(--bg);">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56"><path d="M0 28C360 56 1080 0 1440 28V56H0Z" fill="#111110"/></svg>
+</div>
+
+<!-- GALLERY PREVIEW -->
+<section class="gallery-section" id="galerie-preview">
+  <div class="gallery-head">
+    <div>
+      <span class="label reveal">Notre travail</span>
+      <h2 class="s-title reveal d1">Un aperçu de notre galerie</h2>
+    </div>
+    <a href="./galerie.html" class="btn-outline reveal">Voir toute la galerie</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1519741347686-c1e331fcb7f4?w=900&q=80" alt="Portrait de couple de mariés" loading="lazy" />
+      <div class="g-item-ov" aria-hidden="true"></div>
+    </div>
+    <div class="g-item reveal d1">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80" alt="Cérémonie de mariage" loading="lazy" />
+      <div class="g-item-ov" aria-hidden="true"></div>
+    </div>
+    <div class="g-item reveal d2">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80" alt="Détails de mariage" loading="lazy" />
+      <div class="g-item-ov" aria-hidden="true"></div>
+    </div>
+    <div class="g-item reveal d3">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80" alt="Mariage en extérieur" loading="lazy" />
+      <div class="g-item-ov" aria-hidden="true"></div>
+    </div>
+    <div class="g-item reveal d4">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80" alt="Séance couple naturelle" loading="lazy" />
+      <div class="g-item-ov" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="gallery-cta">
+    <a href="./galerie.html" class="btn-primary">Explorer la galerie complète</a>
+  </div>
+</section>
+
+<!-- WAVE gallery→faq -->
+<div class="wave" aria-hidden="true" style="background:var(--bg-alt);">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56" style="transform:scaleX(-1)"><path d="M0 28C360 56 1080 0 1440 28V56H0Z" fill="#090907"/></svg>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <span class="label reveal">Questions fréquentes</span>
+    <h2 class="s-title reveal d1">Tout ce que vous devez savoir</h2>
+    <div style="width:46px;height:1px;background:var(--gold);margin:0 0 2.5rem;" class="reveal d2" aria-hidden="true"></div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+        <span>Quand faut-il réserver pour un mariage ?</span>
+        <div class="faq-ico" aria-hidden="true">+</div>
+      </div>
+      <div class="faq-a">
+        <p>Nous recommandons de réserver au minimum 3 à 6 mois à l'avance, surtout pour les dates de haute saison (printemps et automne). Les créneaux disponibles partent rapidement — contactez-nous dès que vous avez arrêté votre date pour vérifier notre disponibilité.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal d1">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+        <span>Combien de photos seront livrées après le mariage ?</span>
+        <div class="faq-ico" aria-hidden="true">+</div>
+      </div>
+      <div class="faq-a">
+        <p>Le nombre varie selon la durée du reportage, mais vous pouvez vous attendre à recevoir plusieurs centaines d'images soigneusement sélectionnées et retouchées individuellement. Chaque photo bénéficie d'un traitement post-production attentif pour une qualité optimale.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal d2">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+        <span>Dans quel délai puis-je recevoir mes photos ?</span>
+        <div class="faq-ico" aria-hidden="true">+</div>
+      </div>
+      <div class="faq-a">
+        <p>Les photos sont livrées via une galerie privée en ligne dans les semaines suivant votre événement. Un aperçu de quelques images vous est envoyé plus tôt pour partager votre bonheur. Les délais précis vous seront communiqués lors de la réservation.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal d3">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+        <span>Quel est votre style photographique ?</span>
+        <div class="faq-ico" aria-hidden="true">+</div>
+      </div>
+      <div class="faq-a">
+        <p>Notre style allie le reportage documentaire — capturer les instants authentiques et les émotions spontanées — avec une vision artistique soignée. Nous prêtons une attention particulière à la lumière, aux couleurs et à la composition, toujours adaptée à la personnalité du couple et à l'ambiance du mariage.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WAVE faq→contact -->
+<div class="wave" aria-hidden="true" style="background:var(--bg);">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56"><path d="M0 28C360 56 1080 0 1440 28V56H0Z" fill="#111110"/></svg>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="label reveal">Nous trouver</span>
+      <h2 class="s-title reveal d1">Contact & Localisation</h2>
+      <div class="s-rule reveal d2" aria-hidden="true"></div>
+
+      <div class="c-item reveal">
+        <div class="c-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p class="c-lbl">Adresse</p>
+          <p class="c-val">Bureau n°9, Centre ALYSSA<br>Manar 1, 3160 — Tunis, Tunisie</p>
+        </div>
+      </div>
+
+      <div class="c-item reveal d1">
+        <div class="c-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="c-lbl">Téléphone</p>
+          <p class="c-val"><a href="tel:+21698543663">+216 98 543 663</a></p>
+        </div>
+      </div>
+
+      <div class="c-item reveal d2">
+        <div class="c-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div>
+          <p class="c-lbl">WhatsApp</p>
+          <p class="c-val"><a href="https://wa.me/21698543663" target="_blank" rel="noopener">Envoyer un message</a></p>
+        </div>
+      </div>
+
+      <div class="c-item reveal d3">
+        <div class="c-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p class="c-lbl">Horaires</p>
+          <div class="hours">
+            <span class="hday">Lun</span><span class="htime">08:00–16:00 &amp; 20:00–23:00</span>
+            <span class="hday">Mar</span><span class="htime">08:00–16:30 &amp; 20:30–23:30</span>
+            <span class="hday">Mer</span><span class="htime">08:00–16:30 &amp; 20:30–23:00</span>
+            <span class="hday">Jeu</span><span class="htime">08:00–16:30 &amp; 20:30–23:30</span>
+            <span class="hday">Ven</span><span class="htime">08:00–16:00 &amp; 20:30–22:00</span>
+            <span class="hday">Sam</span><span class="htime">09:00–15:00 &amp; 20:30–22:30</span>
+            <span class="hday">Dim</span><span class="htime">20:30–22:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="map-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=Manar+1+Tunis+bureau+alyssa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Localisation ALYSSA Photography MANAR 1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-ov" aria-hidden="true"></div>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="tel:+21698543663" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Appeler
+        </a>
+        <a href="https://wa.me/21698543663" class="btn-outline" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="f-logo">
+      ALYSSA <span>Photography</span>
+      <span class="f-sub">MANAR 1 — TUNIS</span>
+    </div>
+    <p class="f-copy">© 2024 ALYSSA Photography MANAR 1<br>Tunis, Tunisie — Tous droits réservés</p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="float-cta" id="floatCta" aria-label="Contact rapide">
+  <a href="tel:+21698543663" class="fb fb-call" aria-label="Appeler ALYSSA Photography">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+  <a href="https://wa.me/21698543663" class="fb fb-wa" aria-label="WhatsApp ALYSSA Photography" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+  // HAMBURGER
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  function closeMobile() {
+    hamBtn.classList.remove('open');
+    mobileNav.classList.remove('open');
+    hamBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  hamBtn.addEventListener('click', () => {
+    const open = hamBtn.classList.toggle('open');
+    mobileNav.classList.toggle('open', open);
+    hamBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  // HERO CROSSFADE
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.h-dot');
+  let cur = 0;
+  setInterval(() => {
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }, 5000);
+
+  // SCROLL REVEAL
+  const revEls = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revEls.forEach(el => ro.observe(el));
+
+  // FLOATING CTA
+  const floatCta = document.getElementById('floatCta');
+  const heroEl = document.getElementById('hero');
+  new IntersectionObserver(entries => {
+    floatCta.classList.toggle('on', !entries[0].isIntersecting);
+  }, { threshold: 0.1 }).observe(heroEl);
+
+  // FAQ ACCORDION
+  document.querySelectorAll('.faq-q').forEach(q => {
+    const toggle = () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    };
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réserver une séance — ALYSSA Photography MANAR 1 | Tunis</title>
+  <meta name="description" content="Réservez votre séance photo avec ALYSSA Photography MANAR 1 à Tunis. Mariages, fiançailles, portraits et événements. Contactez-nous dès aujourd'hui." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      #090907;
+      --bg-alt:  #111110;
+      --bg-card: #181816;
+      --gold:    #C4936A;
+      --gold-l:  #DBA97A;
+      --gold-p:  #F0E4CC;
+      --ivory:   #EDE7DC;
+      --muted:   #7A7468;
+      --border:  rgba(196,147,106,.18);
+      --white:   #F8F6F2;
+      --nav-h:   72px;
+      --ease-out: cubic-bezier(0,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Raleway', sans-serif; background: var(--bg); color: var(--ivory); overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+    ul { list-style: none; }
+    h1, h2, h3 { font-family: 'Cinzel', serif; font-weight: 400; letter-spacing: .02em; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1.5rem,5vw,4rem); background: rgba(9,9,7,.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 1px 0 var(--border); }
+    .nav-logo { font-family: 'Cinzel',serif; font-size: clamp(.9rem,1.8vw,1.1rem); font-weight: 600; letter-spacing: .14em; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+    .nav-links a { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); opacity: .78; transition: opacity .2s, color .2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold-p); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { padding: .55rem 1.3rem !important; border: 1px solid var(--gold) !important; color: var(--gold) !important; opacity: 1 !important; font-size: .68rem !important; letter-spacing: .16em; transition: background .3s, color .3s !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 1001; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform .3s, opacity .3s; transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .nav-mobile.open { opacity: 1; pointer-events: all; }
+    .nav-mobile a { font-family: 'Cinzel',serif; font-size: clamp(1.4rem,5vw,2rem); letter-spacing: .1em; color: var(--ivory); transition: color .2s; }
+    .nav-mobile a:hover { color: var(--gold); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 5rem);
+      padding-bottom: 4rem;
+      padding-left: clamp(1.5rem,5vw,4rem);
+      padding-right: clamp(1.5rem,5vw,4rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1519741347686-c1e331fcb7f4?w=1600&q=70');
+      background-size: cover; background-position: center;
+      filter: grayscale(40%) brightness(.25);
+    }
+    .page-hero > * { position: relative; z-index: 1; }
+    .label { font-size: .63rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; display: block; }
+    .page-hero h1 { font-size: clamp(2rem,4vw,3.4rem); color: var(--white); margin-bottom: 1rem; }
+    .page-hero p { font-size: clamp(.88rem,1.4vw,1rem); color: var(--ivory); opacity: .75; max-width: 520px; margin: 0 auto; font-weight: 300; line-height: 1.8; }
+    .page-rule { width: 46px; height: 1px; background: var(--gold); margin: 1.2rem auto 1.4rem; }
+
+    /* MAIN LAYOUT */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem,5vw,4rem);
+      align-items: start;
+    }
+
+    /* FORM */
+    .form-wrap {}
+    .form-heading { font-size: clamp(1.4rem,2.5vw,2rem); color: var(--white); margin-bottom: .5rem; }
+    .form-sub { font-size: .88rem; color: var(--muted); margin-bottom: 2.5rem; font-weight: 300; }
+
+    form { display: flex; flex-direction: column; gap: 1.4rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    .field { display: flex; flex-direction: column; gap: .45rem; }
+    .field label { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      font-family: 'Raleway', sans-serif;
+      font-size: .9rem;
+      font-weight: 300;
+      padding: .85rem 1rem;
+      outline: none;
+      transition: border-color .25s;
+      width: 100%;
+      appearance: none; -webkit-appearance: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--gold); }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--muted); opacity: .7; }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7468' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+    .field select option { background: var(--bg-card); }
+
+    /* PRIVACY NOTE */
+    .privacy-note {
+      font-size: .75rem; color: var(--muted); line-height: 1.6;
+      padding: 1rem; border: 1px solid var(--border);
+      display: flex; gap: .75rem; align-items: flex-start;
+    }
+    .privacy-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--gold); }
+
+    /* SUBMIT */
+    .btn-submit {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: 1rem 2.5rem;
+      background: var(--gold); color: var(--bg);
+      font-family: 'Raleway',sans-serif; font-size: .78rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      cursor: pointer; border: none;
+      transition: background .3s, transform .2s;
+      width: 100%;
+    }
+    .btn-submit:hover { background: var(--gold-l); transform: translateY(-2px); }
+    .btn-submit svg { width: 16px; height: 16px; }
+
+    /* SUCCESS MESSAGE */
+    .success-msg {
+      display: none;
+      padding: 1.5rem;
+      border: 1px solid var(--gold);
+      background: rgba(196,147,106,.08);
+      text-align: center;
+    }
+    .success-msg.show { display: block; }
+    .success-msg h3 { font-family: 'Cinzel',serif; color: var(--gold-p); margin-bottom: .5rem; }
+    .success-msg p { font-size: .88rem; color: var(--muted); font-weight: 300; }
+
+    /* SIDEBAR */
+    .sidebar {}
+    .info-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-card h3 { font-family: 'Cinzel',serif; font-size: clamp(.88rem,1.4vw,1.05rem); color: var(--white); margin-bottom: 1.2rem; letter-spacing: .04em; }
+    .info-item { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.2rem; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-ico { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); }
+    .info-ico svg { width: 15px; height: 15px; }
+    .info-lbl { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
+    .info-val { font-size: .88rem; color: var(--ivory); line-height: 1.5; }
+    .info-val a { transition: color .2s; }
+    .info-val a:hover { color: var(--gold); }
+
+    /* WHAT TO EXPECT */
+    .steps-list { display: flex; flex-direction: column; gap: 1rem; }
+    .step { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-num { width: 28px; height: 28px; border: 1px solid var(--gold); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel',serif; font-size: .72rem; color: var(--gold); }
+    .step-text strong { display: block; font-size: .82rem; color: var(--white); margin-bottom: .15rem; }
+    .step-text span { font-size: .78rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+    /* DIRECT CONTACT CARD */
+    .direct-card {
+      background: var(--gold);
+      padding: 2rem;
+      text-align: center;
+    }
+    .direct-card p { font-size: .78rem; color: var(--bg); opacity: .85; margin-bottom: 1.2rem; font-weight: 400; letter-spacing: .04em; }
+    .direct-card h3 { font-family: 'Cinzel',serif; font-size: 1.1rem; color: var(--bg); margin-bottom: .4rem; }
+    .direct-btns { display: flex; flex-direction: column; gap: .7rem; }
+    .dir-btn {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .72rem 1.2rem;
+      background: var(--bg); color: var(--gold);
+      font-family: 'Raleway',sans-serif; font-size: .72rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      transition: background .25s;
+    }
+    .dir-btn:hover { background: #111110; }
+    .dir-btn svg { width: 15px; height: 15px; }
+    .dir-btn-wa { background: #fff; color: #1a7a46; }
+    .dir-btn-wa:hover { background: #f0f0f0; }
+
+    /* FOOTER */
+    footer { background: #050503; padding: 2.8rem clamp(1.5rem,5vw,4rem); border-top: 1px solid var(--border); margin-top: 0; }
+    .footer-in { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .f-logo { font-family: 'Cinzel',serif; font-size: 1.05rem; letter-spacing: .14em; color: var(--white); line-height: 1.4; }
+    .f-logo span { color: var(--gold); }
+    .f-sub { font-size: .6rem; letter-spacing: .2em; color: var(--muted); font-family: 'Raleway',sans-serif; display: block; }
+    .f-copy { font-size: .72rem; color: var(--muted); letter-spacing: .04em; text-align: right; }
+
+    /* FLOAT CTA */
+    .float-cta { position: fixed; bottom: 2rem; right: 1.5rem; z-index: 900; display: flex; flex-direction: column; gap: .75rem; }
+    .fb { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,.42); transition: transform .2s, box-shadow .2s; }
+    .fb:hover { transform: scale(1.09); box-shadow: 0 6px 28px rgba(0,0,0,.5); }
+    .fb svg { width: 22px; height: 22px; }
+    .fb-call { background: var(--gold); color: var(--bg); }
+    .fb-wa { background: #25D366; color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .main-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .info-card { margin-bottom: 0; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .field-row { grid-template-columns: 1fr; }
+      .f-copy { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      .sidebar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Navigation principale">
+  <a href="./index.html" class="nav-logo">ALYSSA<span> · </span>Photography</a>
+  <ul class="nav-links">
+    <li><a href="./index.html">Accueil</a></li>
+    <li><a href="./galerie.html">Galerie</a></li>
+    <li><a href="./index.html#services">Prestations</a></li>
+    <li><a href="./index.html#contact">Contact</a></li>
+    <li><a href="./reservation.html" class="nav-cta" style="border-color:var(--gold-l);color:var(--gold-p);">Réserver</a></li>
+  </ul>
+  <button class="hamburger" id="hamBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="mobileNav" role="dialog" aria-label="Menu de navigation">
+  <a href="./index.html" onclick="closeMobile()">Accueil</a>
+  <a href="./galerie.html" onclick="closeMobile()">Galerie</a>
+  <a href="./index.html#services" onclick="closeMobile()">Prestations</a>
+  <a href="./index.html#contact" onclick="closeMobile()">Contact</a>
+  <a href="./reservation.html" onclick="closeMobile()">Réserver</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <span class="label reveal">Prise de contact</span>
+  <h1 class="reveal d1">Réserver votre séance</h1>
+  <div class="page-rule reveal d2" aria-hidden="true"></div>
+  <p class="reveal d3">Partagez les détails de votre projet et nous vous répondrons dans les plus brefs délais pour organiser votre séance photographique.</p>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+
+  <!-- FORM -->
+  <div class="form-wrap reveal">
+    <h2 class="form-heading">Votre demande</h2>
+    <p class="form-sub">Remplissez le formulaire ci-dessous — votre message sera envoyé directement via WhatsApp.</p>
+
+    <form id="bookingForm" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="fname">Prénom *</label>
+          <input type="text" id="fname" name="fname" placeholder="Votre prénom" required autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="lname">Nom *</label>
+          <input type="text" id="lname" name="lname" placeholder="Votre nom" required autocomplete="family-name" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">Téléphone *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+216 XX XXX XXX" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="service">Type de prestation *</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Choisir une prestation</option>
+            <option value="Reportage de mariage complet">Reportage de mariage complet</option>
+            <option value="Séance couple / fiançailles">Séance couple / fiançailles</option>
+            <option value="Portraits et famille">Portraits et famille</option>
+            <option value="Henna et Lila">Henna et Lila</option>
+            <option value="Photographie d'événement">Photographie d'événement</option>
+            <option value="Albums et tirages Fine Art">Albums et tirages Fine Art</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="date">Date de l'événement</label>
+          <input type="date" id="date" name="date" />
+        </div>
+        <div class="field">
+          <label for="lieu">Lieu (ville)</label>
+          <input type="text" id="lieu" name="lieu" placeholder="Ex : Tunis, Hammamet…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Votre message</label>
+        <textarea id="message" name="message" placeholder="Décrivez votre projet, vos attentes, le nombre de personnes…"></textarea>
+      </div>
+
+      <div class="privacy-note" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>En soumettant ce formulaire, vous acceptez d'être contacté par ALYSSA Photography MANAR 1 via WhatsApp pour répondre à votre demande. Aucune donnée n'est stockée sur ce site.</span>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Envoyer via WhatsApp
+      </button>
+
+      <div class="success-msg" id="successMsg" role="alert">
+        <h3>Message envoyé</h3>
+        <p>WhatsApp va s'ouvrir avec votre message pré-rempli. Cliquez sur « Envoyer » pour le transmettre à ALYSSA Photography.</p>
+      </div>
+    </form>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Informations de contact">
+
+    <div class="info-card reveal d1">
+      <h3>Nous contacter directement</h3>
+      <div class="info-item">
+        <div class="info-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="info-lbl">Téléphone</p>
+          <p class="info-val"><a href="tel:+21698543663">+216 98 543 663</a></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p class="info-lbl">Studio</p>
+          <p class="info-val">Bureau n°9, Centre ALYSSA<br>Manar 1, Tunis</p>
+        </div>
+      </div>
+      <div class="info-item" style="margin-bottom:0;">
+        <div class="info-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p class="info-lbl">Disponibilité</p>
+          <p class="info-val">Lun–Sam : 08h–16h30<br>Soirs : 20h–23h30</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card reveal d2">
+      <h3>Ce qui vous attend</h3>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-text">
+            <strong>Prise de contact</strong>
+            <span>Nous vous répondons sous 24h pour discuter de votre projet.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-text">
+            <strong>Consultation gratuite</strong>
+            <span>Un échange pour comprendre vos attentes et vous présenter nos offres.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-text">
+            <strong>Confirmation & séance</strong>
+            <span>Une fois les détails arrêtés, votre date est réservée.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">04</div>
+          <div class="step-text">
+            <strong>Livraison de vos photos</strong>
+            <span>Galerie privée en ligne livrée dans les semaines suivantes.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="direct-card reveal d1">
+      <p>Préférez-vous nous contacter directement ?</p>
+      <h3>On vous répond vite</h3>
+      <div class="direct-btns" style="margin-top:1.2rem;">
+        <a href="tel:+21698543663" class="dir-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Appeler maintenant
+        </a>
+        <a href="https://wa.me/21698543663" class="dir-btn dir-btn-wa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="f-logo">ALYSSA <span>Photography</span><span class="f-sub">MANAR 1 — TUNIS</span></div>
+    <p class="f-copy">© 2024 ALYSSA Photography MANAR 1<br>Tunis, Tunisie — Tous droits réservés</p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="float-cta" aria-label="Contact rapide">
+  <a href="tel:+21698543663" class="fb fb-call" aria-label="Appeler ALYSSA Photography">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.13 2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+  <a href="https://wa.me/21698543663" class="fb fb-wa" aria-label="WhatsApp ALYSSA Photography" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+  // HAMBURGER
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  function closeMobile() { hamBtn.classList.remove('open'); mobileNav.classList.remove('open'); hamBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  hamBtn.addEventListener('click', () => { const open = hamBtn.classList.toggle('open'); mobileNav.classList.toggle('open',open); hamBtn.setAttribute('aria-expanded',String(open)); document.body.style.overflow = open ? 'hidden' : ''; });
+
+  // SCROLL REVEAL
+  const ro = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }); }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // FORM → WHATSAPP
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const date    = document.getElementById('date').value;
+    const lieu    = document.getElementById('lieu').value.trim();
+    const msg     = document.getElementById('message').value.trim();
+
+    if (!fname || !lname || !phone || !service) {
+      alert('Veuillez remplir les champs obligatoires (Prénom, Nom, Téléphone et Type de prestation).');
+      return;
+    }
+
+    let text = `Bonjour ALYSSA Photography,\n\nJe souhaite réserver une séance photo.\n\n`;
+    text += `*Nom :* ${fname} ${lname}\n`;
+    text += `*Téléphone :* ${phone}\n`;
+    text += `*Prestation souhaitée :* ${service}\n`;
+    if (date) text += `*Date de l'événement :* ${date}\n`;
+    if (lieu) text += `*Lieu :* ${lieu}\n`;
+    if (msg)  text += `\n*Message :* ${msg}\n`;
+    text += `\nMerci !`;
+
+    const url = 'https://wa.me/21698543663?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+    document.getElementById('successMsg').classList.add('show');
+    document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
